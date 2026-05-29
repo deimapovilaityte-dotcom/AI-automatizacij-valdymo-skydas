@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AutomationOS</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    :root{
+
+      --bg:#f5f7fb;
+      --card:#ffffff;
+      --border:#e5e7eb;
+
+      --text:#111827;
+      --muted:#6b7280;
+
+      --green:#10b981;
+      --blue:#3b82f6;
+      --purple:#8b5cf6;
+      --orange:#f59e0b;
+      --red:#ef4444;
+
+      --shadow:
+      0 10px 30px rgba(15,23,42,0.05);
+
+      --hover:
+      0 15px 40px rgba(15,23,42,0.08);
+
+    }
+
+    body{
+      font-family:'Inter',sans-serif;
+      background:var(--bg);
+      color:var(--text);
+      min-height:100vh;
+      display:flex;
+    }
+
+    /* SIDEBAR */
+
+    .sidebar{
+
+      width:280px;
+      background:white;
+      border-right:1px solid var(--border);
+
+      padding:30px 20px;
+
+      position:fixed;
+      left:0;
+      top:0;
+      bottom:0;
+
+      overflow-y:auto;
+
+      z-index:100;
+
+    }
+
+    .logo{
+
+      display:flex;
+      align-items:center;
+      gap:12px;
+
+      margin-bottom:40px;
+
+      font-size:24px;
+      font-weight:800;
+
+    }
+
+    .logo-dot{
+
+      width:14px;
+      height:14px;
+      border-radius:50%;
+
+      background:var(--green);
+
+    }
+
+    .menu-group{
+      margin-bottom:32px;
+    }
+
+    .menu-title{
+
+      font-size:12px;
+      text-transform:uppercase;
+      letter-spacing:1px;
+
+      color:#9ca3af;
+
+      margin-bottom:14px;
+      padding-left:12px;
+
+    }
+
+    .menu-item{
+
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+
+      padding:14px 16px;
+      border-radius:14px;
+
+      margin-bottom:8px;
+
+      cursor:pointer;
+      transition:0.25s;
+
+      color:#4b5563;
+
+    }
+
+    .menu-item:hover,
+    .menu-item.active{
+
+      background:#f3f6fb;
+      color:black;
+
+    }
+
+    .badge{
+
+      background:#eef2ff;
+      color:#4f46e5;
+
+      padding:4px 10px;
+      border-radius:999px;
+
+      font-size:12px;
+      font-weight:600;
+
+    }
+
+    /* MAIN */
+
+    .main{
+
+      flex:1;
+      margin-left:280px;
+
+      padding:32px;
+
+    }
+
+    .page{
+      display:none;
+      animation:fade 0.25s ease;
+    }
+
+    .page.active{
+      display:block;
+    }
+
+    @keyframes fade{
+
+      from{
+        opacity:0;
+        transform:translateY(6px);
+      }
+
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+
+    }
+
+    /* TOPBAR */
+
+    .topbar{
+
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+
+      margin-bottom:30px;
+      gap:20px;
+
+    }
+
+    .title h1{
+
+      font-size:36px;
+      font-weight:800;
+
+      margin-bottom:10px;
+
+    }
+
+    .title p{
+      color:var(--muted);
+    }
+
+    .status{
+
+      display:flex;
+      align-items:center;
+      gap:10px;
+
+      background:#ecfdf5;
+      color:var(--green);
+
+      padding:14px 20px;
+      border-radius:14px;
+
+      border:1px solid #d1fae5;
+
+      font-weight:600;
+
+    }
+
+    .pulse{
+
+      width:10px;
+      height:10px;
+
+      border-radius:50%;
+      background:var(--green);
+
+      animation:pulse 2s infinite;
+
+    }
+
+    @keyframes pulse{
+
+      0%{
+        box-shadow:0 0 0 0 rgba(16,185,129,0.5);
+      }
+
+      70%{
+        box-shadow:0 0 0 10px rgba(16,185,129,0);
+      }
+
+      100%{
+        box-shadow:0 0 0 0 rgba(16,185,129,0);
+      }
+
+    }
+
+    /* STATS */
+
+    .stats{
+
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+
+      gap:20px;
+      margin-bottom:30px;
+
+    }
+
+    .card{
+
+      background:white;
+      border:1px solid var(--border);
+
+      border-radius:24px;
+      padding:24px;
+
+      box-shadow:var(--shadow);
+
+      transition:0.25s;
+
+    }
+
+    .card:hover{
+
+      transform:translateY(-4px);
+      box-shadow:var(--hover);
+
+    }
+
+    .card-title{
+
+      color:var(--muted);
+      margin-bottom:16px;
+
+    }
+
+    .card-value{
+
+      font-size:40px;
+      font-weight:800;
+
+    }
+
+    .green{ color:var(--green); }
+    .blue{ color:var(--blue); }
+    .purple{ color:var(--purple); }
+    .orange{ color:var(--orange); }
+
+    /* SECTION */
+
+    .section{
+
+      background:white;
+      border:1px solid var(--border);
+
+      border-radius:28px;
+      padding:24px;
+
+      box-shadow:var(--shadow);
+
+      margin-bottom:24px;
+
+    }
+
+    .section-header{
+
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+
+      margin-bottom:24px;
+
+    }
+
+    .section-title{
+
+      font-size:24px;
+      font-weight:700;
+
+    }
+
+    /* GRID */
+
+    .grid{
+
+      display:grid;
+      grid-template-columns:1.8fr 1fr;
+      gap:24px;
+
+    }
+
+    /* AUTOMATIONS */
+
+    .automation-list{
+
+      display:flex;
+      flex-direction:column;
+      gap:18px;
+
+    }
+
+    .automation{
+
+      background:#fbfcfe;
+      border:1px solid #edf2f7;
+
+      border-radius:22px;
+      padding:22px;
+
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+
+      transition:0.25s;
+
+    }
+
+    .automation:hover{
+
+      transform:translateY(-3px);
+      background:white;
+      box-shadow:var(--hover);
+
+    }
+
+    .automation-left{
+
+      display:flex;
+      align-items:center;
+      gap:18px;
+
+    }
+
+    .indicator{
+
+      width:14px;
+      height:14px;
+      border-radius:50%;
+
+    }
+
+    .on{
+      background:var(--green);
+    }
+
+    .off{
+      background:#cbd5e1;
+    }
+
+    .automation h4{
+
+      font-size:18px;
+      margin-bottom:6px;
+
+    }
+
+    .automation p{
+
+      color:var(--muted);
+      font-size:14px;
+
+    }
+
+    /* TAGS */
+
+    .tags{
+
+      display:flex;
+      gap:8px;
+
+      margin-top:10px;
+      flex-wrap:wrap;
+
+    }
+
+    .tag{
+
+      background:#eef2ff;
+      color:#4f46e5;
+
+      padding:6px 10px;
+      border-radius:999px;
+
+      font-size:12px;
+      font-weight:600;
+
+    }
+
+    /* SWITCH */
+
+    .switch{
+
+      width:58px;
+      height:32px;
+
+      background:#dbeafe;
+      border-radius:999px;
+
+      position:relative;
+      cursor:pointer;
+
+      transition:0.3s;
+
+    }
+
+    .switch::before{
+
+      content:'';
+
+      width:24px;
+      height:24px;
+
+      background:white;
+      border-radius:50%;
+
+      position:absolute;
+
+      top:4px;
+      left:4px;
+
+      box-shadow:0 2px 8px rgba(0,0,0,0.1);
+
+      transition:0.3s;
+
+    }
+
+    .switch.active{
+      background:var(--green);
+    }
+
+    .switch.active::before{
+      left:30px;
+    }
+
+    /* LOGS */
+
+    .log-list{
+
+      display:flex;
+      flex-direction:column;
+      gap:14px;
+
+    }
+
+    .log{
+
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+
+      padding:14px;
+
+      border-radius:14px;
+
+      background:#f8fafc;
+
+    }
+
+    .success{
+      color:var(--green);
+      font-weight:600;
+    }
+
+    .warning{
+      color:var(--orange);
+      font-weight:600;
+    }
+
+    /* SETTINGS */
+
+    .setting{
+
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+
+      padding:18px 0;
+
+      border-bottom:1px solid var(--border);
+
+    }
+
+    /* MOBILE */
+
+    .mobile-nav{
+      display:none;
+    }
+
+    @media(max-width:1100px){
+
+      .stats{
+        grid-template-columns:repeat(2,1fr);
+      }
+
+      .grid{
+        grid-template-columns:1fr;
+      }
+
+    }
+
+    @media(max-width:850px){
+
+      .sidebar{
+        display:none;
+      }
+
+      .main{
+        margin-left:0;
+        padding-bottom:90px;
+      }
+
+      .mobile-nav{
+
+        position:fixed;
+        bottom:0;
+        left:0;
+        right:0;
+
+        display:flex;
+        justify-content:space-around;
+
+        background:white;
+        border-top:1px solid var(--border);
+
+        padding:16px;
+
+        z-index:999;
+
+      }
+
+      .mobile-item{
+
+        cursor:pointer;
+        color:var(--muted);
+
+      }
+
+      .mobile-item.active{
+        color:black;
+        font-weight:600;
+      }
+
+    }
+
+    @media(max-width:700px){
+
+      .stats{
+        grid-template-columns:1fr;
+      }
+
+      .topbar{
+        flex-direction:column;
+        align-items:flex-start;
+      }
+
+      .main{
+        padding:20px;
+      }
+
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- SIDEBAR -->
+
+  <aside class="sidebar">
+
+    <div class="logo">
+      <div class="logo-dot"></div>
+      AutomationOS
+    </div>
+
+    <div class="menu-group">
+
+      <div class="menu-title">Overview</div>
+
+      <div class="menu-item active" data-page="dashboard">
+        Dashboard
+      </div>
+
+      <div class="menu-item" data-page="logs">
+        Logs
+      </div>
+
+      <div class="menu-item" data-page="settings">
+        Settings
+      </div>
+
+    </div>
+
+    <div class="menu-group">
+
+      <div class="menu-title">Email Systems</div>
+
+      <div class="menu-item" data-page="gmail">
+        Gmail Atsakymas
+      </div>
+
+      <div class="menu-item" data-page="invoice">
+        Invoice Automation
+      </div>
+
+      <div class="menu-item" data-page="outlook">
+        Outlook Drafts
+      </div>
+
+    </div>
+
+    <div class="menu-group">
+
+      <div class="menu-title">Telegram AI</div>
+
+      <div class="menu-item" data-page="receipts">
+        Čekių Skaitymas
+      </div>
+
+      <div class="menu-item" data-page="photo">
+        Photo Atpažinimas
+      </div>
+
+      <div class="menu-item" data-page="sales">
+        Pardavimų Analizė
+      </div>
+
+    </div>
+
+  </aside>
+
+  <!-- MAIN -->
+
+  <main class="main">
+
+    <!-- DASHBOARD -->
+
+    <div class="page active" id="dashboard">
+
+      <div class="topbar">
+
+        <div class="title">
+          <h1>Automation Control Center</h1>
+          <p>Email ir Telegram AI automatizacijų valdymas</p>
+        </div>
+
+        <div class="status">
+          <div class="pulse"></div>
+          Sistema aktyvi
+        </div>
+
+      </div>
+
+      <div class="stats">
+
+        <div class="card">
+          <div class="card-title">Automatizacijų</div>
+          <div class="card-value">6</div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Aktyvios</div>
+          <div class="card-value green">5</div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Paleidimai šiandien</div>
+          <div class="card-value blue">482</div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Success Rate</div>
+          <div class="card-value purple">98%</div>
+        </div>
+
+      </div>
+
+      <div class="grid">
+
+        <div class="section">
+
+          <div class="section-header">
+            <div class="section-title">Aktyvios Automatizacijos</div>
+          </div>
+
+          <div class="automation-list">
+
+            <div class="automation">
+
+              <div class="automation-left">
+
+                <div class="indicator on"></div>
+
+                <div>
+
+                  <h4>Telegram čekių skaitymas</h4>
+                  <p>OCR workflow čekiams ir kvitams</p>
+
+                  <div class="tags">
+                    <div class="tag">Telegram</div>
+                    <div class="tag">OCR</div>
+                  </div>
+
+                </div>
+
+              </div>
+
+              <div class="switch active"></div>
+
+            </div>
+
+            <div class="automation">
+
+              <div class="automation-left">
+
+                <div class="indicator on"></div>
+
+                <div>
+
+                  <h4>Gmail atsakymas</h4>
+                  <p>Automatiniai AI atsakymai</p>
+
+                  <div class="tags">
+                    <div class="tag">Gmail</div>
+                    <div class="tag">AI</div>
+                  </div>
+
+                </div>
+
+              </div>
+
+              <div class="switch active"></div>
+
+            </div>
+
+            <div class="automation">
+
+              <div class="automation-left">
+
+                <div class="indicator off"></div>
+
+                <div>
+
+                  <h4>Outlook drafts</h4>
+                  <p>Automatiniai draft email</p>
+
+                  <div class="tags">
+                    <div class="tag">Outlook</div>
+                  </div>
+
+                </div>
+
+              </div>
+
+              <div class="switch"></div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+        <div>
+
+          <div class="section">
+
+            <div class="section-header">
+              <div class="section-title">API Status</div>
+            </div>
+
+            <div class="log-list">
+
+              <div class="log">
+                <span>Telegram API</span>
+                <span class="success">ONLINE</span>
+              </div>
+
+              <div class="log">
+                <span>OpenAI API</span>
+                <span class="success">ONLINE</span>
+              </div>
+
+              <div class="log">
+                <span>Gmail API</span>
+                <span class="success">ONLINE</span>
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- GMAIL PAGE -->
+
+    <div class="page" id="gmail">
+
+      <div class="topbar">
+
+        <div class="title">
+          <h1>Gmail Atsakymas</h1>
+          <p>Automatiniai AI atsakymai į Gmail laiškus</p>
+        </div>
+
+      </div>
+
+      <div class="section">
+
+        <div class="automation-list">
+
+          <div class="automation">
+
+            <div class="automation-left">
+
+              <div class="indicator on"></div>
+
+              <div>
+                <h4>AI Auto Reply</h4>
+                <p>GPT generuoja atsakymus automatiškai</p>
+              </div>
+
+            </div>
+
+            <div class="switch active"></div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- INVOICE PAGE -->
+
+    <div class="page" id="invoice">
+
+      <div class="topbar">
+
+        <div class="title">
+          <h1>Invoice Automation</h1>
+          <p>Sąskaitų generavimas ir siuntimas</p>
+        </div>
+
+      </div>
+
+      <div class="section">
+
+        <div class="log-list">
+
+          <div class="log">
+            <span>Invoices today</span>
+            <strong>24</strong>
+          </div>
+
+          <div class="log">
+            <span>Sent successfully</span>
+            <strong>24</strong>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- OUTLOOK PAGE -->
+
+    <div class="page" id="outlook">
+
+      <div class="topbar">
+
+        <div class="title">
+          <h1>Outlook Drafts</h1>
+          <p>Automatiniai Outlook draft laiškai</p>
+        </div>
+
+      </div>
+
+      <div class="section">
+
+        <div class="log-list">
+
+          <div class="log">
+            <span>Drafts created</span>
+            <strong>12</strong>
+          </div>
+
+          <div class="log">
+            <span>Pending approval</span>
+            <strong>3</strong>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- RECEIPTS PAGE -->
+
+    <div class="page" id="receipts">
+
+      <div class="topbar">
+
+        <div class="title">
+          <h1>Telegram Čekių Skaitymas</h1>
+          <p>OCR workflow Telegram čekiams</p>
+        </div>
+
+      </div>
+
+      <div class="section">
+
+        <div class="log-list">
+
+          <div class="log">
+            <span>Scanned receipts</span>
+            <strong>182</strong>
+          </div>
+
+          <div class="log">
+            <span>Pending processing</span>
+            <strong>4</strong>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- PHOTO PAGE -->
+
+    <div class="page" id="photo">
+
+      <div class="topbar">
+
+        <div class="title">
+          <h1>Telegram Photo Atpažinimas</h1>
+          <p>Image recognition workflow</p>
+        </div>
+
+      </div>
+
+      <div class="section">
+
+        <div class="log-list">
+
+          <div class="log">
+            <span>Photos analyzed</span>
+            <strong>391</strong>
+          </div>
+
+          <div class="log">
+            <span>Recognition queue</span>
+            <strong>2</strong>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- SALES PAGE -->
+
+    <div class="page" id="sales">
+
+      <div class="topbar">
+
+        <div class="title">
+          <h1>Telegram Pardavimų Analizė</h1>
+          <p>Automatinės AI pardavimų ataskaitos</p>
+        </div>
+
+      </div>
+
+      <div class="section">
+
+        <div class="log-list">
+
+          <div class="log">
+            <span>Reports generated</span>
+            <strong>18</strong>
+          </div>
+
+          <div class="log">
+            <span>Today's revenue</span>
+            <strong>€4,280</strong>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- LOGS PAGE -->
+
+    <div class="page" id="logs">
+
+      <div class="topbar">
+
+        <div class="title">
+          <h1>Logs</h1>
+          <p>Sistemos aktyvumo logai</p>
+        </div>
+
+      </div>
+
+      <div class="section">
+
+        <div class="log-list">
+
+          <div class="log">
+            <span>Čekis nuskaitytas</span>
+            <span>12:24</span>
+          </div>
+
+          <div class="log">
+            <span>Invoice išsiųsta</span>
+            <span>12:21</span>
+          </div>
+
+          <div class="log">
+            <span>Photo analyzed</span>
+            <span>12:18</span>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- SETTINGS PAGE -->
+
+    <div class="page" id="settings">
+
+      <div class="topbar">
+
+        <div class="title">
+          <h1>Settings</h1>
+          <p>Sistemos nustatymai</p>
+        </div>
+
+      </div>
+
+      <div class="section">
+
+        <div class="setting">
+          <span>Realtime Monitoring</span>
+          <div class="switch active"></div>
+        </div>
+
+        <div class="setting">
+          <span>Email Notifications</span>
+          <div class="switch active"></div>
+        </div>
+
+        <div class="setting">
+          <span>Telegram Alerts</span>
+          <div class="switch"></div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- MOBILE NAV -->
+
+  <div class="mobile-nav">
+
+    <div class="mobile-item active" data-page="dashboard">
+      Dashboard
+    </div>
+
+    <div class="mobile-item" data-page="gmail">
+      Gmail
+    </div>
+
+    <div class="mobile-item" data-page="logs">
+      Logs
+    </div>
+
+    <div class="mobile-item" data-page="settings">
+      Settings
+    </div>
+
+  </div>
+
+  <script>
+
+    // PAGE SWITCHING
+
+    const menuItems = document.querySelectorAll('[data-page]');
+    const pages = document.querySelectorAll('.page');
+
+    menuItems.forEach(item => {
+
+      item.addEventListener('click', () => {
+
+        const target = item.dataset.page;
+
+        // remove active
+
+        menuItems.forEach(i => i.classList.remove('active'));
+        item.classList.add('active');
+
+        // hide pages
+
+        pages.forEach(page => {
+          page.classList.remove('active');
+        });
+
+        // show target page
+
+        document
+          .getElementById(target)
+          .classList.add('active');
+
+      });
+
+    });
+
+    // SWITCHES
+
+    const switches = document.querySelectorAll('.switch');
+
+    switches.forEach(sw => {
+
+      sw.addEventListener('click', () => {
+
+        sw.classList.toggle('active');
+
+        const indicator = sw
+          .closest('.automation')
+          ?.querySelector('.indicator');
+
+        if(indicator){
+
+          indicator.classList.toggle('on');
+          indicator.classList.toggle('off');
+
+        }
+
+      });
+
+    });
+
+  </script>
+
+</body>
+</html>
